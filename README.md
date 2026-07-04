@@ -17,7 +17,7 @@ bash <(curl -s https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setu
 
 **Windows (PowerShell):**
 ```powershell
-iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/setup.ps1) }" code
+iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/setup.ps1) } code"
 ```
 
 ### VSCodium
@@ -29,7 +29,7 @@ bash <(curl -s https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setu
 
 **Windows (PowerShell):**
 ```powershell
-iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/setup.ps1) }" codium
+iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/setup.ps1) } codium"
 ```
 
 If you omit the argument, `codium` is used as the default (backward compatible).
