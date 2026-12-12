@@ -46,7 +46,7 @@ iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setu
 
 ```powershell
 
-irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/sublime.ps1 | iex
+iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setup/main/sublime.ps1) } sublime"
 
 ```
 
