@@ -50,6 +50,13 @@ iex "& { $(irm https://raw.githubusercontent.com/khan-debug/VS-Code-Minimal-Setu
 
 ```
 
+**Linux:**
+
+```Terminal
+
+bash <(curl -fsSL [https://raw.githubusercontent.com/khan-debug/CodeEditorSetups/main/setup_sublime.sh](https://raw.githubusercontent.com/khan-debug/CodeEditorSetups/main/setup_sublime.sh))
+
+```
 
 
 ## 🛠️ Make It Your Own
