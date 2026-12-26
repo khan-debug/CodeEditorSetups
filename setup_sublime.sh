@@ -3,30 +3,45 @@ set -euo pipefail
 
 REPO_URL="https://github.com/khan-debug/CodeEditorSetups.git"
 SUBPATH="sublime-text/Packages"
-TARGET="/home/aarijkhan/.config/sublime-text/Packages"
+
+CONFIG_DIR="$HOME/.config/sublime-text"
+TARGET="$CONFIG_DIR/Packages"
+
 TMP_DIR="$(mktemp -d)"
+REPO_DIR="$TMP_DIR/repo"
 
 cleanup() {
-  rm -rf "$TMP_DIR"
+    rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT
 
-git clone --depth=1 --filter=blob:none --sparse "$REPO_URL" "$TMP_DIR/repo"
-git -C "$TMP_DIR/repo" sparse-checkout set "$SUBPATH"
+echo "==> Cloning repository..."
+git clone "$REPO_URL" "$REPO_DIR"
 
-SRC="$TMP_DIR/repo/$SUBPATH"
-[ -d "$SRC" ] || { echo "Missing $SUBPATH in repo"; exit 1; }
-
-mkdir -p "$(dirname "$TARGET")"
-if [ -L "$TARGET" ]; then
-  rm -f "$TARGET"
-elif [ -d "$TARGET" ]; then
-  mv "$TARGET" "${TARGET}.bak.$(date +%s)"
+echo "==> Running Python script..."
+if [ -f "$REPO_DIR/sublimePatcher.py" ]; then
+    python3 "$REPO_DIR/sublimePatcher.py"
+else
+    echo "Warning: sublimePatcher.py not found. Skipping."
 fi
 
+SRC="$REPO_DIR/$SUBPATH"
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: Missing $SUBPATH"
+    exit 1
+fi
+
+echo "==> Creating Sublime Text config directory..."
+mkdir -p "$CONFIG_DIR"
+
+if [ -d "$TARGET" ] || [ -L "$TARGET" ]; then
+    mv "$TARGET" "${TARGET}.bak.$(date +%s)"
+fi
+
+echo "==> Copying Packages..."
 mkdir -p "$TARGET"
 cp -a "$SRC/." "$TARGET/"
 
-if [ -L "$TARGET" ]; then
-  ln -sfn "$TARGET" "$TARGET"
-fi
+echo "==> Setup completed successfully!"
+echo "Packages installed at: $TARGET"
